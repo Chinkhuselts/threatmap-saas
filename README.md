@@ -8,8 +8,6 @@
 
 **Threat Matrix** is a real-time, 3D WebGL visualization dashboard that tracks and displays global cyber-attack vectors. Built with a modern Next.js frontend and a Node.js backend, it features automated data interpolation and a fully automated, zero-downtime CI/CD deployment pipeline.
 
-🌍 **Live Demo:** [https://threatmatrix.duckdns.org](https://threatmatrix.duckdns.org) *(Note: Requires active session)*
-
 ---
 
 ## ✨ Key Features
