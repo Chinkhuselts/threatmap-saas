@@ -14,11 +14,7 @@ RUN npm install --production
 COPY . .
 
 # Force the Node app to run on port 5000 to avoid conflicting with Next.js
-ENV PORT=5000
-
-# Expose the correct backend API port
-EXPOSE 5000
-
+EXPOSE 8080
 # Security best practice: switch to a non-root user
 USER node
 

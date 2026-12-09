@@ -3,15 +3,18 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
-# Builds the optimized Next.js production files
-RUN npm run build 
 
+ARG BACKEND_URL
+ENV BACKEND_URL=${BACKEND_URL}
+
+RUN npm run build
 FROM node:20-alpine AS runner
 WORKDIR /app
 
 # Set to production environment
 ENV NODE_ENV=production
-
+ARG BACKEND_URL
+ENV BACKEND_URL=${BACKEND_URL}
 # Copy only the necessary build artifacts from the builder stage
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next ./.next

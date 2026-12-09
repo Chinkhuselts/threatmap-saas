@@ -14,8 +14,12 @@ app.use(express.json({ limit: '50mb' })); // Support large JSON payloads
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Configure Multer to hold the uploaded file in memory temporarily
-const upload = multer({ storage: multer.memoryStorage() });
-
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 25 * 1024 * 1024
+    }
+});
 // --- ENDPOINT 1: The Main CSV Upload & Geocoding Pipeline ---
 app.post('/api/upload', upload.single('file'), (req, res) => {
     try {
@@ -111,6 +115,6 @@ app.post('/api/geocode', (req, res) => {
 });
 
 // Start Server
-app.listen(PORT, () => {
-    console.log(`Backend API running securely on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Backend API running on port ${PORT}`);
 });
